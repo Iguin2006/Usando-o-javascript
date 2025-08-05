@@ -1,25 +1,25 @@
-// Função que cria a bola de vôlei
-function criarBola(x, y) {
-    // Cria o elemento da bola
-    const bola = document.createElement("div");
-    bola.classList.add("bola");
+// Criação de um rastro com "divs" que segue o mouse
+document.addEventListener('mousemove', (event) => {
+    // Cria a "div" do rastro
+    const trail = document.createElement('div');
+   
+    // Estilo da "div" do rastro
+    trail.style.position = 'absolute';
+    trail.style.width = '10px';
+    trail.style.height = '10px';
+    trail.style.backgroundColor = 'blue';
+    trail.style.borderRadius = '50%';
+    trail.style.pointerEvents = 'none'; // Para não interferir em outros eventos do mouse
+    trail.style.zIndex = '9999';
+    trail.style.transform = `translate(${event.pageX - 5}px, ${event.pageY - 5}px)`; // Ajusta para o centro do cursor
 
-    // Posiciona a bola na tela com base nas coordenadas de clique
-    bola.style.left = `${x - 30}px`; // Subtraindo para centralizar a bola
-    bola.style.top = `${y - 30}px`;  // Subtraindo para centralizar a bola
+    // Adiciona a "div" do rastro ao corpo da página
+    document.body.appendChild(trail);
 
-    // Adiciona a bola ao contêiner
-    document.getElementById("bola-container").appendChild(bola);
-
-    // Remove a bola após 2 segundos (para não sobrecarregar a tela com muitas bolas)
+    // Remove o rastro depois de um curto período (250ms)
     setTimeout(() => {
-        bola.remove();
-    }, 2000);
-}
-
-// Adiciona o evento de clique à tela
-document.body.addEventListener("click", function(event) {
-    const x = event.clientX;
-    const y = event.clientY;
-    criarBola(x, y);
+        trail.remove();
+    }, 250);
 });
+
+
